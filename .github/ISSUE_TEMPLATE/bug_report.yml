@@ -1,0 +1,37 @@
+name: Reportar Bug
+description: Relate um erro ou comportamento inesperado encontrado no Matrify
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o **Matrify**! Este repositório público centraliza relatos de bugs e sugestões de melhoria (o código-fonte permanece privado).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: O que aconteceu?
+      description: Descreva de forma clara o problema encontrado.
+      placeholder: Ex.: Ao clicar em exportar PDF no Roadmap Studio, a barra lateral foi cortada...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      description: Passo a passo para chegar ao problema.
+      placeholder: |
+        1. Acessar...
+        2. Clicar em...
+        3. Observar o erro...
+    validations:
+      required: false
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Onde ocorreu?
+      options:
+        - Produção (tcc-matrify.vercel.app)
+        - Outro / Mobile
+    validations:
+      required: true

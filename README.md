@@ -5,25 +5,28 @@
 <h1>Matrify</h1>
 
 <p>
-  <strong>Sistema de apoio ao planejamento de roadmaps de software baseado na Matriz Bublitz de Carga Estrutural</strong>
+  <strong>Plataforma de planejamento de roadmaps baseada na Matriz Bublitz de Carga Estrutural</strong>
 </p>
 
 <p>
-  <a href="https://tcc-matrify.vercel.app"><strong>Acessar Plataforma em Produção (Vercel)</strong></a>
+  <a href="https://tcc-matrify.vercel.app"><strong>Acessar Plataforma</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://www.youtube.com/@j0rg3_33"><strong>Demonstrações (YouTube)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://projectdesignmanagement.com.br/produto/revista120/"><strong>Artigo Base (MundoPM nº 120)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/JorgeBublitz/Matrify-Showcase/issues/new/choose"><strong>Feedback &amp; Bugs</strong></a>
   &nbsp;·&nbsp;
   <a href="LICENSE"><strong>Licença MIT</strong></a>
 </p>
 
 <p>
   <a href="#visão-geral">Visão Geral</a> ·
-  <a href="#principais-recursos">Recursos</a> ·
+  <a href="#demonstração-visual">Telas</a> ·
+  <a href="#desafios-de-engenharia-resolvidos">Engenharia</a> ·
   <a href="#matriz-bublitz-de-carga-estrutural">Matriz Bublitz</a> ·
-  <a href="#demonstração-visual">Telas do Sistema</a> ·
   <a href="#arquitetura-do-sistema">Arquitetura</a> ·
-  <a href="#qualidade-e-segurança">Qualidade e Segurança</a> ·
-  <a href="#publicação-científica-e-tcc">TCC e Referência</a>
+  <a href="#publicação-científica-e-tcc">TCC</a>
 </p>
 
 </div>
@@ -31,34 +34,97 @@
 ---
 
 > [!NOTE]
-> Este repositório público reúne a documentação funcional, arquitetural e a vitrine visual do **Matrify**. O código-fonte completo permanece em repositório privado. A aplicação pode ser acessada em produção em **[tcc-matrify.vercel.app](https://tcc-matrify.vercel.app)**.
+> Este repositório público reúne a documentação funcional, visão arquitetural, capturas de tela e canal de feedback do **Matrify**. O código-fonte permanece em repositório privado. A aplicação em produção pode ser acessada em **[tcc-matrify.vercel.app](https://tcc-matrify.vercel.app)**.
 
 ---
 
 ## Visão Geral
 
-O **Matrify** é uma plataforma web desenvolvida como Trabalho de Conclusão de Curso (TCC) em Ciência da Computação para resolver um problema recorrente na Engenharia de Software: **a definição de cronogramas e roadmaps desconectados da capacidade produtiva real das equipes**.
+O **Matrify** é uma plataforma web desenvolvida como Trabalho de Conclusão de Curso (TCC) em Ciência da Computação para resolver um problema recorrente na Engenharia de Software: **cronogramas e roadmaps desconectados da capacidade produtiva real das equipes**.
 
-Em vez de alocar fases inteiras em datas arbitrárias ou depender exclusivamente de estimativas subjetivas em horas, o Matrify aplica na prática a **Matriz Bublitz de Carga Estrutural** — metodologia publicada na *Revista Project Design Management (MundoPM) nº 120, pp. 20–27*. Cada fase do projeto recebe um peso estrutural na escala de Fibonacci modificada (`2, 3, 5, 8, 13, 21`) a partir do cruzamento entre **Tamanho** e **Complexidade**, sendo fatiada de forma determinística ao longo dos períodos do roadmap sem ultrapassar o teto de capacidade da equipe.
+Em vez de alocar fases inteiras em datas arbitrárias ou depender apenas de estimativas subjetivas em horas, o Matrify aplica a **Matriz Bublitz de Carga Estrutural** (publicada na *Revista Project Design Management / MundoPM nº 120, pp. 20–27*). Cada fase recebe um peso estrutural na escala de Fibonacci modificada (`2, 3, 5, 8, 13, 21`) a partir do cruzamento entre **Tamanho** e **Complexidade**, sendo fatiada de forma determinística ao longo dos períodos do roadmap sem ultrapassar o teto da equipe.
+
+### Principais Recursos
+
+- **Planejamento determinístico por capacidade:** cada equipe define sua faixa operacional por período (*conservadora* e *máxima*); o motor em Python distribui as fases na fila de prioridades e fatia automaticamente aquelas que excedem o saldo do ciclo.
+- **Previsibilidade Histórica (*Planejado × Entregue × Pausado*):** painel no Centro de Controle comparando carga planejada, entregue e pausada frente à capacidade configurada, com indicador de aderência.
+- **Roadmap Studio:** busca rápida, filtros por status, alternância **Compacto / Detalhado**, cabeçalho e coluna lateral fixos no scroll, modal de detalhes por barra e exportação em **PNG** e **PDF**.
+- **Execução acompanhada e registro de pausas:** iniciar, pausar (inclusive com `0` ponto entregue e motivo obrigatório), retomar com deslocamento por prioridade, concluir fatias, ajustar teto do período aberto e antecipar fases (*pull*) sob registro auditável.
+- **Versionamento e Histórico de Entregas:** cada ajuste operacional gera uma versão imutável comparável no Gantt, com trilha completa de eventos e entregas.
+- **Multi-idioma e controle de acesso:** suporte a **Português (`pt-BR`)**, **Inglês (`en-US`)** e **Espanhol (`es-ES`)**, temas Claro e Escuro, Command Palette (`Ctrl+K`) e acesso corporativo por convite de uso único.
 
 ---
 
-## Principais Recursos
+## Demonstração Visual
 
-- **Planejamento determinístico por capacidade:** cada equipe trabalha com faixa operacional por período (*conservadora* e *máxima*); o motor matemático em Python distribui as fases na fila de prioridades e fatia automaticamente aquelas que excedem o saldo disponível do ciclo.
-- **Previsibilidade Histórica (*Planejado × Entregue × Pausado*):** painel no Centro de Controle que compara, período a período, os pontos planejados, efetivamente entregues e pausados em relação à capacidade configurada, calculando a aderência histórica.
-- **Roadmap Studio de alta densidade:** busca rápida por fase ou projeto, filtros por status, alternância entre modo **Compacto** e **Detalhado**, cabeçalho e coluna lateral fixos no scroll, modal de detalhes por barra e exportação direta do roadmap em **PNG** e **PDF**.
-- **Execução acompanhada em tempo real:** iniciar, pausar (inclusive com `0` ponto consumido e registro obrigatório de motivo), retomar com deslocamento por prioridade e concluir fases ou fatias; ajustar a capacidade do período aberto (*downgrade* / *upgrade*); e puxar (*pull*) uma fase futura por decisão gerencial explícita mediante registro auditável.
-- **Versionamento, Comparador (*Diff*) e Histórico de Entregas:** cada replanejamento ou ajuste operacional grava uma versão imutável comparável no Gantt, com trilha completa de entregas e eventos por fase.
-- **Múltiplas visões + Backlog e Simulador:** visão de **Equipe**, **Projeto** e **Global**, além das telas **Fases e Backlog** (fila unificada do portfólio com KPIs e filtros) e **Simulador de Capacidade** (projeção interativa da Matriz Bublitz conectada às equipes reais).
-- **Multi-idioma, temas e produtividade:** suporte completo a **Português (`pt-BR`)**, **Inglês (`en-US`)** e **Espanhol (`es-ES`)**, temas **Claro** e **Escuro** e Command Palette (`Ctrl+K` / `Cmd+K`).
-- **Acesso corporativo controlado:** sem auto-cadastro público; o administrador gera convites de uso único com vínculo a múltiplas equipes, ativação guiada e envio opcional por e-mail.
+Capturas reais da plataforma em operação:
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/01-landing.png" alt="Landing Page do Matrify" />
+      <br />
+      <strong>1. Site Institucional e Proposta de Valor</strong>
+      <br />
+      <sub>Apresentação da plataforma e simulação visual de limite por período.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/02-matriz-bublitz.png" alt="Seção interativa da Matriz Bublitz" />
+      <br />
+      <strong>2. Matriz Bublitz Interativa</strong>
+      <br />
+      <sub>Cruzamento Tamanho × Complexidade na escala 2 a 21 pontos.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/03-centro-de-controle-previsibilidade.png" alt="Centro de Controle e Previsibilidade Histórica" />
+      <br />
+      <strong>3. Centro de Controle e Previsibilidade</strong>
+      <br />
+      <sub>Comparativo Planejado × Entregue × Pausado por período e aderência.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/04-roadmap-studio-claro.png" alt="Roadmap Studio em Modo Claro" />
+      <br />
+      <strong>4. Roadmap Studio (Fatiamento)</strong>
+      <br />
+      <sub>Distribuição automática de fatias entre períodos respeitando o teto.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/05-versoes-e-historico.png" alt="Versões e Histórico de Entregas" />
+      <br />
+      <strong>5. Versões e Histórico de Entregas</strong>
+      <br />
+      <sub>Trilha auditável de alterações, pausas e entregas por versão do plano.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/07-simulador-capacidade.png" alt="Simulador Interativo de Capacidade" />
+      <br />
+      <strong>6. Simulador de Capacidade</strong>
+      <br />
+      <sub>Projeção interativa conectada à carga real das equipes.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Desafios de Engenharia Resolvidos
+
+| Desafio | Solução Aplicada | Resultado |
+| :--- | :--- | :--- |
+| **Separação entre projeção pura e operação ao vivo** | O motor em Python é *stateless* e gera apenas a projeção inicial determinística; após aprovação em 4 olhos, todo replanejamento operacional roda no backend dentro de transações ACID. | Elimina condições de corrida distribuídas e garante versões imutáveis a cada mudança. |
+| **Integridade de carga e concorrência no banco** | Uso de bloqueios transacionais (`SELECT ... FOR UPDATE`), respostas `409 Conflict` para estados obsoletos, restrições `CHECK` e índices únicos parciais no PostgreSQL. | Garante conservação de pontos e no máximo uma timeline ativa por equipe no nível do banco. |
+| **Segurança de sessão e isolamento multi-equipe** | Autenticação exclusivamente via cookies `httpOnly`, autorização (RBAC) vinculada ao recurso da URL e *Row-Level Security* (RLS) no PostgreSQL. | Zero tokens expostos no navegador e isolamento estrito entre equipes e perfis. |
 
 ---
 
 ## Matriz Bublitz de Carga Estrutural
 
-A matriz cruza duas dimensões simples e auditáveis (**Tamanho** e **Complexidade**) para traduzir características estruturais da fase em pontos discretos:
+A matriz cruza **Tamanho** e **Complexidade** para traduzir características da fase em pesos estruturais discretos:
 
 <div align="center">
 
@@ -72,48 +138,18 @@ A matriz cruza duas dimensões simples e auditáveis (**Tamanho** e **Complexida
 
 </div>
 
-### Invariantes Formais do Motor de Fatiamento (`I1 – I4`)
+### Invariantes Formais do Motor (`I1 – I4`)
 
-Todo roadmap gerado ou replanejado pelo motor matemático obedece a quatro propriedades formais:
-
-1. **Conservação da Carga Estrutural ($I_1$):** a soma dos pontos de todas as fatias alocadas e concluídas de uma fase $t$ é estritamente igual ao seu peso estrutural $W(t)$:
-   $$\sum_{k} s_{t,k} = W(t)$$
-2. **Respeito ao Teto de Capacidade ($I_2$):** em qualquer período $p$, a carga alocada pelo planejador automático nunca excede a capacidade vigente $C_p$ da equipe ($\sum_{t} s_{t,p} \le C_p$), salvo em antecipações manuais explícitas (*pull*) registradas pelo gestor.
-3. **Preservação de Precedência e Prioridade ($I_3$):** a ordem de alocação respeita a prioridade global do projeto no portfólio e a sequência interna das fases dentro de cada projeto.
+1. **Conservação da Carga Estrutural ($I_1$):** a soma dos pontos de todas as fatias alocadas e concluídas de uma fase $t$ é estritamente igual ao seu peso estrutural $W(t)$ ($\sum_k s_{t,k} = W(t)$).
+2. **Respeito ao Teto de Capacidade ($I_2$):** em qualquer período $p$, a carga alocada pelo planejador automático nunca excede a capacidade vigente $C_p$ ($\sum_t s_{t,p} \le C_p$), salvo em antecipações manuais explícitas (*pull*) registradas pelo gestor.
+3. **Preservação de Precedência e Prioridade ($I_3$):** a ordenação respeita a prioridade global do projeto no portfólio e a sequência interna das fases dentro de cada projeto.
 4. **Monotonicidade de Horizonte ($I_4$):** para um mesmo backlog, o número de períodos necessários sob capacidade máxima ($P_{\max}$) nunca supera o horizonte sob capacidade conservadora ($P_{\min}$), isto é, $P_{\max} \le P_{\min}$.
-
----
-
-## Demonstração Visual
-
-Capturas reais da plataforma:
-
-### 1. Site Institucional e Entrada da Plataforma
-![Landing Page do Matrify](assets/01-landing.png)
-
-### 2. Seção Interativa da Matriz Bublitz
-![Matriz Bublitz de Carga Estrutural no Matrify](assets/02-matriz-bublitz.png)
-
-### 3. Centro de Controle e Previsibilidade Histórica
-![Centro de Controle e Previsibilidade Histórica](assets/03-centro-de-controle-previsibilidade.png)
-
-### 4. Roadmap Studio — Fatiamento por Período (Modo Claro)
-![Roadmap Studio — Fatiamento por Período](assets/04-roadmap-studio-claro.png)
-
-### 5. Versões do Planejamento e Histórico de Entregas
-![Versões e Histórico de Entregas](assets/05-versoes-e-historico.png)
-
-### 6. Fases e Backlog Unificado do Portfólio
-![Fases e Backlog Unificado](assets/06-backlog-portfolio.png)
-
-### 7. Simulador Interativo de Capacidade
-![Simulador Interativo de Capacidade](assets/07-simulador-capacidade.png)
 
 ---
 
 ## Arquitetura do Sistema
 
-O Matrify adota uma arquitetura distribuída em três serviços desacoplados, na qual o motor matemático em Python opera de maneira *stateless* e isolada do banco de dados relacional:
+O Matrify adota uma arquitetura distribuída em três serviços desacoplados:
 
 ```mermaid
 flowchart LR
@@ -135,28 +171,23 @@ flowchart LR
     BE -- "Cálculo & Fatiamento (X-API-Key)" --> PY
 ```
 
-- **Frontend (`React 18 + TypeScript + Vite`):** interface responsiva com TanStack Query, i18n (`pt-BR`, `en-US`, `es-ES`), exportação de roadmaps e controle de sessão.
-- **Backend (`Node.js + Fastify + Prisma`):** regras de negócio, RBAC, revisão em quatro olhos, versionamento imutável e transações atômicas no PostgreSQL.
-- **Motor Matemático (`Python + FastAPI + Pydantic`):** recebimento do vetor de fases, prioridades, histórico preservado e limites de capacidade para cálculo determinístico de fatiamento.
+- **Frontend (`React 18 + TypeScript + Vite`):** SPA com TanStack Query, i18n (`pt-BR`, `en-US`, `es-ES`) e exportação de roadmaps.
+- **Backend (`Node.js + Fastify + Prisma`):** regras de negócio, RBAC, revisão em quatro olhos, versionamento imutável e transações ACID.
+- **Motor Matemático (`Python + FastAPI + Pydantic`):** cálculo determinístico de fatiamento isolado do banco de dados.
 - **Persistência (`Supabase PostgreSQL 17`):** banco relacional com Row-Level Security (RLS) e migrations versionadas.
 
 ---
 
 ## Qualidade e Segurança
 
-O projeto conta com suíte automatizada multicamadas e esteira DevSecOps contínua:
-
-- **Backend (`Vitest`):** testes cobrindo invariantes de replanejamento, transações atômicas, recusas de capacidade, RBAC, revisão em quatro olhos e controllers.
-- **Motor Python (`pytest` + `ruff`):** validação do algoritmo de fatiamento, invariantes $I_1\text{–}I_4$, validação estrita Pydantic e headers de segurança.
-- **Frontend (`node:test` + `Vitest` + `tsc`):** validação de roadmaps, progresso de período, calendário, exportação e componentes React.
-- **Ponta a Ponta (`Playwright`):** jornadas completas de geração, aprovação, execução, replanejamento, convites, múltiplas equipes e Content Security Policy (CSP).
-- **Segurança Contínua:** varreduras de segredos, SAST, SCA e análise dinâmica (DAST).
+- **Testes automatizados em 4 camadas:** suítes unitárias e de integração no Backend (`Vitest`), invariantes matemáticos no Motor Python (`pytest` + `ruff`), validação de componentes e regras no Frontend (`node:test` + `Vitest` + `tsc`) e jornadas ponta a ponta com `Playwright`.
+- **Hardening contínuo:** cookies `httpOnly`, políticas estritas de CSP, varredura de segredos, SAST, SCA e análise dinâmica (DAST).
 
 ---
 
 ## Publicação Científica e TCC
 
-Este software materializa a pesquisa desenvolvida no Curso de Bacharelado em **Ciência da Computação** do **Centro Universitário de João Pessoa (UNIPÊ)**, aplicando a metodologia publicada na **Revista Project Design Management (MundoPM)**:
+Software desenvolvido como Trabalho de Conclusão de Curso (TCC) em **Ciência da Computação** no **Centro Universitário de João Pessoa (UNIPÊ)**, aplicando a metodologia publicada na **Revista Project Design Management (MundoPM)**:
 
 - **Título do TCC:** *Sistema de apoio ao planejamento de roadmaps de software baseado na Matriz Bublitz de Carga Estrutural*
 - **Autores do TCC:** Jorge Luis Heringer Bublitz, Nicolas Brito Fernandes da Costa e Erick de Lucena Chianca
@@ -165,6 +196,9 @@ Este software materializa a pesquisa desenvolvida no Curso de Bacharelado em **C
 
 ---
 
-## Licença
+## Feedback e Contato
 
-Distribuído sob a licença **MIT**. Consulte o arquivo [`LICENSE`](LICENSE) para mais informações.
+Encontrou algum comportamento inesperado ou tem alguma sugestão de melhoria para o Matrify?
+Abra uma issue na aba **[Issues](https://github.com/JorgeBublitz/Matrify-Showcase/issues/new/choose)** ou acesse **[tcc-matrify.vercel.app](https://tcc-matrify.vercel.app)**.
+
+Distribuído sob a licença **MIT** ([`LICENSE`](LICENSE)).

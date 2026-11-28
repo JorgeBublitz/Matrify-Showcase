@@ -1,0 +1,23 @@
+name: Sugerir Melhoria
+description: Proponha uma nova funcionalidade ou melhoria de experiência para o Matrify
+title: "[Sugestão]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tem uma ideia para tornar o **Matrify** mais útil ou simples de usar? Compartilhe abaixo!
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual dor ou necessidade isso resolve?
+      description: Explique o contexto de uso (planejamento, execução, histórico, capacidade, etc.).
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Como você imagina a solução?
+      description: Descreva o comportamento esperado ou a visualização ideal.
+    validations:
+      required: true

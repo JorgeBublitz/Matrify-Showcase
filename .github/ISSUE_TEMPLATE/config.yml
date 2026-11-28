@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Acessar a Plataforma (Produção)
+    url: https://tcc-matrify.vercel.app
+    about: Acesse o Matrify em produção
+  - name: Demonstrações no YouTube
+    url: https://www.youtube.com/@j0rg3_33
+    about: Assista aos vídeos de demonstração do Matrify
