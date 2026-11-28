@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111E" />
+      <stop offset="50%" stop-color="#0D1F33" />
+      <stop offset="100%" stop-color="#091929" />
+    </linearGradient>
+
+    <radialGradient id="emeraldGlow" cx="80%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#07111E" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="blueGlow" cx="20%" cy="20%" r="45%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#07111E" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#132840" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0B1929" stop-opacity="0.96" />
+    </linearGradient>
+
+    <linearGradient id="cellLow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065F46" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#047857" stop-opacity="0.6" />
+    </linearGradient>
+
+    <linearGradient id="cellMed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E40AF" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.6" />
+    </linearGradient>
+
+    <linearGradient id="cellHigh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B21B6" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.65" />
+    </linearGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E3A5F" stroke-width="0.7" stroke-opacity="0.35" />
+    </pattern>
+
+    <linearGradient id="iconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="60%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#020810" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Base Background -->
+  <rect width="1280" height="540" rx="20" fill="url(#bgGrad)" />
+  <rect width="1280" height="540" rx="20" fill="url(#grid)" />
+  <rect width="1280" height="540" rx="20" fill="url(#emeraldGlow)" />
+  <rect width="1280" height="540" rx="20" fill="url(#blueGlow)" />
+
+  <!-- Top Subtle Accent Bar -->
+  <rect x="0" y="0" width="1280" height="4" fill="url(#accentGrad)" />
+
+  <!-- ================= LEFT COLUMN: BRAND & IDENTITY ================= -->
+  <g transform="translate(72, 68)">
+    <!-- Pill Badge -->
+    <rect x="0" y="0" width="388" height="32" rx="16" fill="#0F293A" stroke="#10B981" stroke-width="1" stroke-opacity="0.5" />
+    <circle cx="18" cy="16" r="5" fill="#10B981" />
+    <text x="34" y="21" fill="#6EE7B7" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2">
+      MATRIZ BUBLITZ DE CARGA ESTRUTURAL
+    </text>
+
+    <!-- Logo Mark + Title -->
+    <g transform="translate(0, 56)">
+      <!-- Matrify Royal Indigo + Emerald Geometric Icon -->
+      <rect x="0" y="0" width="76" height="76" rx="18" fill="url(#iconBg)" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1.5" filter="url(#shadow)" />
+      <rect x="16" y="19" width="9.2" height="38" rx="4.6" fill="#FFFFFF" />
+      <rect x="50.8" y="19" width="9.2" height="38" rx="4.6" fill="#FFFFFF" />
+      <path d="M 21 24 L 38 42.2 L 55 24" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="30.4" y="48.6" width="15.2" height="8.4" rx="4.2" fill="#34D399" />
+
+      <text x="96" y="54" fill="#FFFFFF" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5">
+        Matrify
+      </text>
+      <rect x="334" y="22" width="66" height="26" rx="8" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="1.2" />
+      <text x="367" y="39" text-anchor="middle" fill="#34D399" font-family="'Segoe UI', Inter, monospace" font-size="13.5" font-weight="700">
+        v1.7.0
+      </text>
+    </g>
+
+    <!-- Subtitle -->
+    <text x="0" y="174" fill="#E2E8F0" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">
+      Sistema de Apoio ao Planejamento de Roadmaps
+    </text>
+    <text x="0" y="204" fill="#94A3B8" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="400">
+      Fatiamento determinístico de fases por capacidade de equipe,
+    </text>
+    <text x="0" y="228" fill="#94A3B8" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="400">
+      governança em quatro olhos e rastreabilidade de portfólio.
+    </text>
+
+    <!-- Key Pillars Cards -->
+    <g transform="translate(0, 260)">
+      <rect x="0" y="0" width="180" height="68" rx="12" fill="#0F2438" stroke="#1E3A5F" stroke-width="1.2" />
+      <text x="18" y="27" fill="#34D399" font-family="'Segoe UI', Inter, monospace" font-size="18" font-weight="800">2 · 3 · 5 · 8 · 13 · 21</text>
+      <text x="18" y="49" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="500">Fibonacci Modificado</text>
+
+      <rect x="194" y="0" width="165" height="68" rx="12" fill="#0F2438" stroke="#1E3A5F" stroke-width="1.2" />
+      <text x="212" y="27" fill="#60A5FA" font-family="'Segoe UI', Inter, sans-serif" font-size="18" font-weight="800">I1 – I4 Formais</text>
+      <text x="212" y="49" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="500">Teto de Capacidade</text>
+
+      <rect x="373" y="0" width="165" height="68" rx="12" fill="#0F2438" stroke="#1E3A5F" stroke-width="1.2" />
+      <text x="391" y="27" fill="#A78BFA" font-family="'Segoe UI', Inter, sans-serif" font-size="18" font-weight="800">3 Visões</text>
+      <text x="391" y="49" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="500">Equipe · Projeto · Global</text>
+    </g>
+
+    <!-- Stack Footer Line -->
+    <g transform="translate(0, 366)">
+      <text x="0" y="18" fill="#64748B" font-family="'Segoe UI', Inter, monospace" font-size="13.5" font-weight="600" letter-spacing="0.6">
+        REACT 18  ·  TYPESCRIPT  ·  FASTIFY  ·  PRISMA  ·  PYTHON 3.13  ·  FASTAPI  ·  POSTGRESQL
+      </text>
+    </g>
+  </g>
+
+  <!-- ================= RIGHT COLUMN: VISUAL MATRIX (3 x 3) & SLICING CARD ================= -->
+  <g transform="translate(658, 56)" filter="url(#shadow)">
+    <!-- Outer Glass Card -->
+    <rect x="0" y="0" width="554" height="428" rx="18" fill="url(#cardGrad)" stroke="#234366" stroke-width="1.5" />
+
+    <!-- Window Header Dots & Label -->
+    <circle cx="24" cy="24" r="5.5" fill="#EF4444" fill-opacity="0.85" />
+    <circle cx="42" cy="24" r="5.5" fill="#F59E0B" fill-opacity="0.85" />
+    <circle cx="60" cy="24" r="5.5" fill="#10B981" fill-opacity="0.85" />
+    <text x="84" y="28" fill="#94A3B8" font-family="'Segoe UI', Inter, monospace" font-size="12.5" font-weight="600">
+      shared/structural-matrix.json — Matriz Bublitz (3 × 3)
+    </text>
+    <line x1="0" y1="46" x2="554" y2="46" stroke="#1E3A5F" stroke-width="1" />
+
+    <!-- Column Headers (Complexidade: Baixa | Média | Alta) -->
+    <g transform="translate(24, 62)" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8" text-anchor="middle">
+      <text x="0" y="16" text-anchor="start" fill="#64748B">TAMANHO \ COMPLEXIDADE</text>
+      <text x="234" y="16" fill="#6EE7B7">BAIXA (LOW)</text>
+      <text x="354" y="16" fill="#93C5FD">MÉDIA (MEDIUM)</text>
+      <text x="462" y="16" fill="#C4B5FD">ALTA (HIGH)</text>
+    </g>
+
+    <!-- Row 1: Pequeno (SMALL) -> 2 | 3 | 8 -->
+    <g transform="translate(24, 90)">
+      <text x="0" y="27" fill="#E2E8F0" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Pequeno</text>
+      <text x="68" y="27" fill="#64748B" font-family="'Segoe UI', Inter, monospace" font-size="11.5" font-weight="600">(SMALL)</text>
+      <g transform="translate(180, 0)" font-family="'Segoe UI', Inter, monospace" font-size="17" font-weight="800" text-anchor="middle">
+        <rect x="0" y="0" width="108" height="42" rx="8" fill="url(#cellLow)" stroke="#10B981" stroke-width="1" stroke-opacity="0.55" />
+        <text x="54" y="27" fill="#ECFDF5">2 pts</text>
+        <rect x="120" y="0" width="108" height="42" rx="8" fill="url(#cellMed)" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.55" />
+        <text x="174" y="27" fill="#EFF6FF">3 pts</text>
+        <rect x="240" y="0" width="96" height="42" rx="8" fill="url(#cellHigh)" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.55" />
+        <text x="288" y="27" fill="#F5F3FF">8 pts</text>
+      </g>
+    </g>
+
+    <!-- Row 2: Médio (MEDIUM) -> 3 | 5 | 13 -->
+    <g transform="translate(24, 142)">
+      <text x="0" y="27" fill="#E2E8F0" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Médio</text>
+      <text x="52" y="27" fill="#64748B" font-family="'Segoe UI', Inter, monospace" font-size="11.5" font-weight="600">(MEDIUM)</text>
+      <g transform="translate(180, 0)" font-family="'Segoe UI', Inter, monospace" font-size="17" font-weight="800" text-anchor="middle">
+        <rect x="0" y="0" width="108" height="42" rx="8" fill="url(#cellLow)" stroke="#10B981" stroke-width="1" stroke-opacity="0.55" />
+        <text x="54" y="27" fill="#ECFDF5">3 pts</text>
+        <rect x="120" y="0" width="108" height="42" rx="8" fill="url(#cellMed)" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.55" />
+        <text x="174" y="27" fill="#EFF6FF">5 pts</text>
+        <rect x="240" y="0" width="96" height="42" rx="8" fill="url(#cellHigh)" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.55" />
+        <text x="288" y="27" fill="#F5F3FF">13 pts</text>
+      </g>
+    </g>
+
+    <!-- Row 3: Grande (LARGE) -> 5 | 8 | 21 -->
+    <g transform="translate(24, 194)">
+      <text x="0" y="27" fill="#E2E8F0" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Grande</text>
+      <text x="58" y="27" fill="#64748B" font-family="'Segoe UI', Inter, monospace" font-size="11.5" font-weight="600">(LARGE)</text>
+      <g transform="translate(180, 0)" font-family="'Segoe UI', Inter, monospace" font-size="17" font-weight="800" text-anchor="middle">
+        <rect x="0" y="0" width="108" height="42" rx="8" fill="url(#cellLow)" stroke="#10B981" stroke-width="1" stroke-opacity="0.55" />
+        <text x="54" y="27" fill="#ECFDF5">5 pts</text>
+        <rect x="120" y="0" width="108" height="42" rx="8" fill="url(#cellMed)" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.55" />
+        <text x="174" y="27" fill="#EFF6FF">8 pts</text>
+        <rect x="240" y="0" width="96" height="42" rx="8" fill="url(#cellHigh)" stroke="#A78BFA" stroke-width="1.5" />
+        <text x="288" y="27" fill="#F5F3FF">21 pts</text>
+      </g>
+    </g>
+
+    <!-- Divider -->
+    <line x1="24" y1="256" x2="530" y2="256" stroke="#1E3A5F" stroke-width="1" />
+
+    <!-- Bottom Mini Roadmap Slicing Simulation -->
+    <g transform="translate(24, 272)">
+      <text x="0" y="16" fill="#10B981" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">
+        FATIAMENTO DETERMINÍSTICO POR CAPACIDADE (TETO = 8 PTS/PERÍODO)
+      </text>
+
+      <!-- Period 1 -->
+      <g transform="translate(0, 32)">
+        <rect x="0" y="0" width="160" height="96" rx="10" fill="#0B1827" stroke="#1E3A5F" stroke-width="1.2" />
+        <text x="14" y="22" fill="#E2E8F0" font-family="'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="700">Q4 2026</text>
+        <text x="146" y="22" text-anchor="end" fill="#34D399" font-family="'Segoe UI', Inter, monospace" font-size="12" font-weight="700">8/8 pts</text>
+        <rect x="12" y="34" width="136" height="22" rx="5" fill="#065F46" />
+        <text x="20" y="49" fill="#A7F3D0" font-family="'Segoe UI', Inter, sans-serif" font-size="11" font-weight="600">REQ-01 · 2 pts</text>
+        <rect x="12" y="62" width="136" height="22" rx="5" fill="#1E40AF" />
+        <text x="20" y="77" fill="#BFDBFE" font-family="'Segoe UI', Inter, sans-serif" font-size="11" font-weight="600">REQ-02 (Fatia 1) · 6 pts</text>
+      </g>
+
+      <!-- Period 2 -->
+      <g transform="translate(173, 32)">
+        <rect x="0" y="0" width="160" height="96" rx="10" fill="#0B1827" stroke="#1E3A5F" stroke-width="1.2" />
+        <text x="14" y="22" fill="#E2E8F0" font-family="'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="700">Q1 2027</text>
+        <text x="146" y="22" text-anchor="end" fill="#34D399" font-family="'Segoe UI', Inter, monospace" font-size="12" font-weight="700">8/8 pts</text>
+        <rect x="12" y="34" width="136" height="22" rx="5" fill="#1E40AF" />
+        <text x="20" y="49" fill="#BFDBFE" font-family="'Segoe UI', Inter, sans-serif" font-size="11" font-weight="600">REQ-02 (Fatia 2) · 7 pts</text>
+        <rect x="12" y="62" width="136" height="22" rx="5" fill="#5B21B6" />
+        <text x="20" y="77" fill="#DDD6FE" font-family="'Segoe UI', Inter, sans-serif" font-size="11" font-weight="600">REQ-03 (Fatia 1) · 1 pt</text>
+      </g>
+
+      <!-- Period 3 -->
+      <g transform="translate(346, 32)">
+        <rect x="0" y="0" width="160" height="96" rx="10" fill="#0B1827" stroke="#1E3A5F" stroke-width="1.2" />
+        <text x="14" y="22" fill="#E2E8F0" font-family="'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="700">Q2 2027</text>
+        <text x="146" y="22" text-anchor="end" fill="#34D399" font-family="'Segoe UI', Inter, monospace" font-size="12" font-weight="700">8/8 pts</text>
+        <rect x="12" y="34" width="136" height="22" rx="5" fill="#5B21B6" />
+        <text x="20" y="49" fill="#DDD6FE" font-family="'Segoe UI', Inter, sans-serif" font-size="11" font-weight="600">REQ-03 (Fatia 2) · 2 pts</text>
+        <rect x="12" y="62" width="136" height="22" rx="5" fill="#065F46" />
+        <text x="20" y="77" fill="#A7F3D0" font-family="'Segoe UI', Inter, sans-serif" font-size="11" font-weight="600">PMPB-01/02 · 6 pts</text>
+      </g>
+    </g>
+  </g>
+</svg>
