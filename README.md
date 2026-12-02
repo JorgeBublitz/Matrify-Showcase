@@ -49,9 +49,9 @@ Em vez de alocar fases inteiras em datas arbitrárias ou depender apenas de esti
 - **Planejamento determinístico por capacidade livre (v3):** cada equipe define sua faixa inteira por período (`1..500` pts, *conservadora* e *máxima*) e pode calculá-la automaticamente pela **composição da squad** (`Estagiário=3`, `Júnior=5`, `Pleno=8`, `Sênior=12`, `Tech Lead=8` pts/sprint multiplicados pela cadência, sempre com `Math.ceil` para preservar margem de segurança).
 - **Modo SRE / Manutenção (`1 pt`) + Regra Prática com Folga (v3):** além da grade clássica `2..21` da Matriz Bublitz, demandas de SRE e manutenção podem usar peso fixo de `1 pt`, com guia rápido de estimativa com folga (*3 dias → 5 pts · 5 dias → 8 pts*).
 - **Calibração Histórica Real & Previsibilidade:** cálculo de capacidade baseado nos períodos efetivamente finalizados da equipe, além do painel *Planejado × Entregue × Pausado* no Centro de Controle.
-- **Roadmap Studio & Comparador de Versões:** busca rápida, filtros por equipe/status, alternância **Compacto / Detalhado**, comparador visual lado a lado entre versões (`v1..vN`), visualização histórica no Gantt e exportação em **PNG** e **PDF**.
+- **Roadmap Studio (v3.1) & Comparador de Versões:** visual estilo Linear/Notion com barras proporcionais em pixels, modo **Ver tudo** sem truncamento, barra unificada (**Equipe | Projeto | Global** + **Cronograma | Histórico**), cards executivos clicáveis no Global, badge de **prioridade histórica da fatia vs. prioridade atual**, comparador visual entre versões (`v1..vN`) e **exportação executiva em PNG e PDF** com legenda de cores.
 - **Execução acompanhada e registro de pausas:** iniciar, pausar (inclusive com `0` ponto entregue e motivo obrigatório), retomar com deslocamento por prioridade, concluir fatias, ajustar teto do período aberto e antecipar fases (*pull*) sob registro auditável.
-- **Multi-idioma e controle de acesso:** suporte a **Português (`pt-BR`)**, **Inglês (`en-US`)** e **Espanhol (`es-ES`)**, temas Claro e Escuro, Command Palette (`Ctrl+K`) com busca sem acento e acesso corporativo por convite de uso único.
+- **Multi-idioma 100%, acessibilidade e mobile (`390×844`):** suporte integral a **Português (`pt-BR`)**, **Inglês (`en-US`)** e **Espanhol (`es-ES`)** em páginas públicas, workspace e modais, temas Claro e Escuro em conformidade WCAG AA, Command Palette (`Ctrl+K`) com busca sem acento, drawer mobile com `Escape` e acesso corporativo por convite de uso único.
 
 ---
 
@@ -117,8 +117,8 @@ Capturas reais da plataforma em operação:
 | Desafio | Solução Aplicada | Resultado |
 | :--- | :--- | :--- |
 | **Separação entre projeção pura e operação ao vivo** | O motor em Python é *stateless* e gera apenas a projeção inicial determinística; após aprovação em 4 olhos, todo replanejamento operacional roda no backend dentro de transações ACID. | Elimina condições de corrida distribuídas e garante versões imutáveis a cada mudança. |
-| **Integridade de carga e concorrência no banco** | Uso de bloqueios transacionais (`SELECT ... FOR UPDATE`), respostas `409 Conflict` para estados obsoletos, restrições `CHECK` e índices únicos parciais no PostgreSQL. | Garante conservação de pontos e no máximo uma timeline ativa por equipe no nível do banco. |
-| **Segurança de sessão e isolamento multi-equipe** | Autenticação exclusivamente via cookies `httpOnly`, autorização (RBAC) vinculada ao recurso da URL e *Row-Level Security* (RLS) no PostgreSQL. | Zero tokens expostos no navegador e isolamento estrito entre equipes e perfis. |
+| **Integridade de carga e concorrência no banco** | Bloqueios transacionais (`SELECT ... FOR UPDATE`), `409 Conflict` determinístico para estados obsoletos e gerações simultâneas, `16/16` restrições `CHECK` validadas (`0` `NOT VALID`) e `9` índices parciais no PostgreSQL 17. | Garante conservação de pontos, zero registros inválidos e no máximo uma timeline ativa por equipe no nível do SGBD. |
+| **Segurança de sessão e isolamento multi-equipe** | Autenticação exclusivamente via cookies `httpOnly` (`Path=/api/auth`), `Cache-Control: no-store`, autorização (RBAC) vinculada ao recurso da URL e *Row-Level Security* (RLS) em `21/21` tabelas no PostgreSQL 17. | Zero tokens expostos no navegador e isolamento estrito entre equipes e perfis. |
 
 ---
 
@@ -181,7 +181,7 @@ flowchart LR
 ## Qualidade e Segurança
 
 - **901 testes automatizados em 4 camadas:** suítes unitárias e de integração no Backend (`Vitest` — 721 testes), invariantes matemáticos no Motor Python (`pytest` + `ruff` — 99 testes), validação de componentes e regras no Frontend (`node:test` + `Vitest` + `tsc` — 81 testes) e jornadas ponta a ponta com `Playwright`.
-- **Hardening contínuo (OWASP):** cookies `httpOnly` com `Path=/api/auth`, `Cache-Control: no-store` nas rotas autenticadas, detecção de reuso de refresh token com revogação imediata, políticas estritas de CSP, varredura de segredos, SAST, SCA e análise dinâmica (DAST).
+- **Hardening contínuo (OWASP + PostgreSQL 17):** cookies `httpOnly` com `Path=/api/auth`, `Cache-Control: no-store` nas rotas autenticadas, detecção de reuso de refresh token com revogação imediata, `21/21` tabelas com RLS, `16/16` constraints `CHECK` validadas, `9` *partial indexes*, políticas estritas de CSP, varredura de segredos, SAST, SCA e análise dinâmica (DAST).
 
 ---
 
