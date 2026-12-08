@@ -202,3 +202,14 @@ Encontrou algum comportamento inesperado ou tem alguma sugestão de melhoria par
 Abra uma issue na aba **[Issues](https://github.com/JorgeBublitz/Matrify-Showcase/issues/new/choose)** ou acesse **[tcc-matrify.vercel.app](https://tcc-matrify.vercel.app)**.
 
 Distribuído sob a licença **MIT** ([`LICENSE`](LICENSE)).
+
+---
+
+## Evidências Arquiteturais (ADRs)
+
+Como o repositório principal do Matrify é privado (TCC), as decisões arquiteturais centrais estão documentadas abaixo para avaliação técnica:
+
+- [ADR-001: Motor Determinístico de Alocação de Recursos](./architecture/ADR-001-allocation-engine.md)
+- [ADR-002: Pipeline CI/CD DevSecOps (11 Gates Automatizados)](./architecture/ADR-002-devsecops-pipeline.md)
+
+> *Walkthrough ao vivo do código-fonte, suíte de 901 testes e histórico de CI disponível em entrevistas técnicas.*
