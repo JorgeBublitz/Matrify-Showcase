@@ -38,6 +38,16 @@
 
 ---
 
+## Case em 5 frases
+
+1. **Problema:** Roadmaps de software frequentemente ignoram a capacidade produtiva real das equipes, gerando atrasos crônicos e acúmulo invisível de débito estrutural.
+2. **Solução:** Desenvolvi como TCC uma plataforma full-stack (React 18 + Fastify + FastAPI + Supabase PostgreSQL) que aplica a **Matriz Bublitz de Carga Estrutural** para fatiar entregas de forma determinística respeitando o teto da squad.
+3. **Decisão-chave:** Isolei o motor matemático em Python/FastAPI sem acesso direto ao banco e protegi a persistência com PostgreSQL RLS (`21/21` tabelas) + 11 gates DevSecOps — detalhados em [ADR-001](./architecture/ADR-001-allocation-engine.md) e [ADR-002](./architecture/ADR-002-devsecops-pipeline.md).
+4. **Prova real de qualidade:** **901 testes automatizados** em 4 camadas (`Vitest`, `pytest`, `node:test`, `Playwright`), artigo publicado na *Revista MundoPM nº 120* e aplicação em produção em [tcc-matrify.vercel.app](https://tcc-matrify.vercel.app).
+5. **Próximo passo natural:** Conectar importação bidirecional com Jira/Linear preservando a calibração histórica de capacidade por período.
+
+---
+
 ## Visão Geral
 
 O **Matrify** é uma plataforma web desenvolvida como Trabalho de Conclusão de Curso (TCC) em Ciência da Computação para resolver um problema recorrente na Engenharia de Software: **cronogramas e roadmaps desconectados da capacidade produtiva real das equipes**.
