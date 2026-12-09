@@ -67,6 +67,10 @@ Em vez de alocar fases inteiras em datas arbitrárias ou depender apenas de esti
 
 ## Demonstração Visual
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Walkthrough do Matrify — Matriz Bublitz, Centro de Controle e Roadmap Studio" width="90%" />
+</p>
+
 Capturas reais da plataforma em operação:
 
 <table>
