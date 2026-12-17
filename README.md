@@ -42,8 +42,8 @@
 
 1. **Problema:** Roadmaps de software frequentemente ignoram a capacidade produtiva real das equipes, gerando atrasos crônicos e acúmulo invisível de débito estrutural.
 2. **Solução:** Desenvolvi como TCC uma plataforma full-stack (React 18 + Fastify + FastAPI + Supabase PostgreSQL) que aplica a **Matriz Bublitz de Carga Estrutural** para fatiar entregas de forma determinística respeitando o teto da squad.
-3. **Decisão-chave:** Isolei o motor matemático em Python/FastAPI sem acesso direto ao banco e protegi a persistência com PostgreSQL RLS (`21/21` tabelas) + 11 gates DevSecOps — detalhados em [ADR-001](./architecture/ADR-001-allocation-engine.md) e [ADR-002](./architecture/ADR-002-devsecops-pipeline.md).
-4. **Prova real de qualidade:** **901 testes automatizados** em 4 camadas (`Vitest`, `pytest`, `node:test`, `Playwright`), artigo publicado na *Revista MundoPM nº 120* e aplicação em produção em [tcc-matrify.vercel.app](https://tcc-matrify.vercel.app).
+3. **Decisão-chave:** Isolei o motor matemático em Python/FastAPI sem acesso direto ao banco, protegi a persistência com PostgreSQL RLS (`24/24` tabelas) + 11 gates DevSecOps e expus a API Pública v1 com cota unificada, Upstash Redis e borda Cloudflare — detalhados em [ADR-001](./architecture/ADR-001-allocation-engine.md) e [ADR-002](./architecture/ADR-002-devsecops-pipeline.md).
+4. **Prova real de qualidade:** **943 verificações automatizadas** (`935` testes em 4 camadas + `8` jornadas E2E `Playwright`), artigo publicado na *Revista MundoPM nº 120* e aplicação em produção (`v3.2.0`) em [tcc-matrify.vercel.app](https://tcc-matrify.vercel.app).
 5. **Próximo passo natural:** Conectar importação bidirecional com Jira/Linear preservando a calibração histórica de capacidade por período.
 
 ---
@@ -61,7 +61,10 @@ Em vez de alocar fases inteiras em datas arbitrárias ou depender apenas de esti
 - **Calibração Histórica Real & Previsibilidade:** cálculo de capacidade baseado nos períodos efetivamente finalizados da equipe, além do painel *Planejado × Entregue × Pausado* no Centro de Controle.
 - **Roadmap Studio (v3.1) & Comparador de Versões:** visual estilo Linear/Notion com barras proporcionais em pixels, modo **Ver tudo** sem truncamento, barra unificada (**Equipe | Projeto | Global** + **Cronograma | Histórico**), cards executivos clicáveis no Global, badge de **prioridade histórica da fatia vs. prioridade atual**, comparador visual entre versões (`v1..vN`) e **exportação executiva em PNG e PDF** com legenda de cores.
 - **Execução acompanhada e registro de pausas:** iniciar, pausar (inclusive com `0` ponto entregue e motivo obrigatório), retomar com deslocamento por prioridade, concluir fatias, ajustar teto do período aberto e antecipar fases (*pull*) sob registro auditável.
-- **Multi-idioma 100%, acessibilidade e mobile (`390×844`):** suporte integral a **Português (`pt-BR`)**, **Inglês (`en-US`)** e **Espanhol (`es-ES`)** em páginas públicas, workspace e modais, temas Claro e Escuro em conformidade WCAG AA, Command Palette (`Ctrl+K`) com busca sem acento, drawer mobile com `Escape` e acesso corporativo por convite de uso único.
+- **Multi-idioma 100%, acessibilidade e mobile (`390×844`):** suporte integral a **Português (`pt-BR`)**, **Inglês (`en-US`)** e **Espanhol (`es-ES`)** em páginas públicas, workspace e modais, temas Claro e Escuro em conformidade WCAG AA (regra 60-30-10), Command Palette (`Ctrl+K`) com busca sem acento, drawer mobile com `Escape` e acesso corporativo por convite de uso único.
+- **Plano Free aberto, Workspace Isolado & GitHub OAuth (v3.2):** auto-cadastro em `/cadastro` protegido por **Cloudflare Turnstile** ou login via **GitHub OAuth2**, com workspace isolado (`15` gerações/mês, `30` modificações/mês, até `2` equipes e `15` fases/roadmap) separado das equipes corporativas (`ENTERPRISE`).
+- **API Pública v1 & Borda Cloudflare (v3.2):** endpoint `POST /api/v1/public/roadmaps/plan` via `X-API-Key` ou `Bearer` (chaves `mtf_live_...` em hash SHA-256), cota mensal unificada entre site e API, rate limit distribuído em **Upstash Redis** (`10 req/min`), Worker de borda (**Cloudflare Workers**) e documentação interativa em `/docs`.
+- **Conformidade LGPD (`/privacidade` e `/termos`):** Política de Privacidade detalhando coleta mínima, base legal, operadores e direitos do titular, além de Termos de Uso e aceite explícito no cadastro.
 
 ---
 
@@ -122,6 +125,31 @@ Capturas reais da plataforma em operação:
       <sub>Projeção interativa conectada à carga real das equipes.</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/08-cadastro-plano-free.png" alt="Cadastro Público e Plano Free" />
+      <br />
+      <strong>7. Cadastro Público &amp; Plano Free (v3.2)</strong>
+      <br />
+      <sub>Auto-cadastro com Turnstile, GitHub OAuth2 e aceite LGPD.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/09-api-publica-chaves.png" alt="Painel de API Keys e Cota Unificada" />
+      <br />
+      <strong>8. API Pública &amp; Chaves de Acesso (v3.2)</strong>
+      <br />
+      <sub>Geração de chaves SHA-256, cota unificada e snippets prontos.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="assets/10-documentacao-api.png" alt="Documentação Interativa da API Pública" width="75%" />
+      <br />
+      <strong>9. Documentação Interativa da API v1 (`/docs`)</strong>
+      <br />
+      <sub>Endpoints copiáveis, badges HTTP, tabela de parâmetros e exemplos cURL/Node/Python.</sub>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -167,6 +195,10 @@ O Matrify adota uma arquitetura distribuída em três serviços desacoplados:
 
 ```mermaid
 flowchart LR
+    subgraph Borda["Borda e Anti-Bot (Cloudflare)"]
+        CF["Cloudflare Worker<br/>Edge Gateway + Turnstile"]
+    end
+
     subgraph Cliente["Camada de Apresentação (Vercel)"]
         FE["Frontend SPA<br/>React 18 + TypeScript + Vite 7"]
     end
@@ -176,12 +208,15 @@ flowchart LR
         PY["Motor Matemático<br/>Python 3.13 + FastAPI + Pydantic"]
     end
 
-    subgraph Dados["Camada de Persistência (Supabase)"]
-        DB[("PostgreSQL 17<br/>Row-Level Security (RLS)")]
+    subgraph Dados["Persistência & Rate Limit"]
+        DB[("PostgreSQL 17 (Supabase)<br/>Row-Level Security (RLS)")]
+        RD[("Upstash Redis<br/>Rate Limit Distribuído")]
     end
 
+    CF --> FE
     FE -- "HTTPS / REST (/api)" --> BE
     BE -- "Prisma ORM (Transações Atômicas)" --> DB
+    BE -- "Sliding Window" --> RD
     BE -- "Cálculo & Fatiamento (X-API-Key)" --> PY
 ```
 
@@ -194,8 +229,8 @@ flowchart LR
 
 ## Qualidade e Segurança
 
-- **901 testes automatizados em 4 camadas:** suítes unitárias e de integração no Backend (`Vitest` — 721 testes), invariantes matemáticos no Motor Python (`pytest` + `ruff` — 99 testes), validação de componentes e regras no Frontend (`node:test` + `Vitest` + `tsc` — 81 testes) e jornadas ponta a ponta com `Playwright`.
-- **Hardening contínuo (OWASP + PostgreSQL 17):** cookies `httpOnly` com `Path=/api/auth`, `Cache-Control: no-store` nas rotas autenticadas, detecção de reuso de refresh token com revogação imediata, `21/21` tabelas com RLS, `16/16` constraints `CHECK` validadas, `9` *partial indexes*, políticas estritas de CSP, varredura de segredos, SAST, SCA e análise dinâmica (DAST).
+- **943 verificações automatizadas em 4 camadas:** suítes unitárias e de integração no Backend (`Vitest` — 755 testes), invariantes matemáticos no Motor Python (`pytest` + `ruff` — 99 testes), validação de componentes e regras no Frontend (`node:test` + `Vitest` + `tsc` — 81 testes) e 8 jornadas ponta a ponta com `Playwright`.
+- **Hardening contínuo (OWASP + PostgreSQL 17):** cookies `httpOnly` com `Path=/api/auth`, `Cache-Control: no-store` nas rotas autenticadas, detecção de reuso de refresh token com revogação imediata, `24/24` tabelas com RLS, `16/16` constraints `CHECK` validadas, `9` *partial indexes*, Turnstile anti-bot, rate limit distribuído em Upstash Redis, políticas estritas de CSP, varredura de segredos, SAST, SCA e análise dinâmica (DAST).
 
 ---
 
@@ -226,4 +261,4 @@ Como o repositório principal do Matrify é privado (TCC), as decisões arquitet
 - [ADR-001: Motor Determinístico de Alocação de Recursos](./architecture/ADR-001-allocation-engine.md)
 - [ADR-002: Pipeline CI/CD DevSecOps (11 Gates Automatizados)](./architecture/ADR-002-devsecops-pipeline.md)
 
-> *Walkthrough ao vivo do código-fonte, suíte de 901 testes e histórico de CI disponível em entrevistas técnicas.*
+> *Walkthrough ao vivo do código-fonte, suíte de 943 verificações e histórico de CI disponível em entrevistas técnicas.*
