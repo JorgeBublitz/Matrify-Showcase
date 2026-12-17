@@ -52,7 +52,7 @@
 
 O **Matrify** é uma plataforma web desenvolvida como Trabalho de Conclusão de Curso (TCC) em Ciência da Computação para resolver um problema recorrente na Engenharia de Software: **cronogramas e roadmaps desconectados da capacidade produtiva real das equipes**.
 
-Em vez de alocar fases inteiras em datas arbitrárias ou depender apenas de estimativas subjetivas em horas, o Matrify aplica a **Matriz Bublitz de Carga Estrutural** (publicada na *Revista Project Design Management / MundoPM nº 120, pp. 20–27*). Cada fase recebe um peso estrutural na escala de Fibonacci modificada (`2, 3, 5, 8, 13, 21`) a partir do cruzamento entre **Tamanho** e **Complexidade**, sendo fatiada de forma determinística ao longo dos períodos do roadmap sem ultrapassar o teto da equipe.
+Em vez de alocar fases inteiras em datas arbitrárias ou depender apenas de estimativas subjetivas em horas, o Matrify aplica a **Matriz Bublitz de Carga Estrutural** (publicada na *Revista Project Design Management / MundoPM nº 120, p. 20*). Cada fase recebe um peso estrutural na escala de Fibonacci modificada (`2, 3, 5, 8, 13, 21`) a partir do cruzamento entre **Tamanho** e **Complexidade**, sendo fatiada de forma determinística ao longo dos períodos do roadmap sem ultrapassar o teto da equipe.
 
 ### Principais Recursos
 
@@ -62,8 +62,8 @@ Em vez de alocar fases inteiras em datas arbitrárias ou depender apenas de esti
 - **Roadmap Studio (v3.1) & Comparador de Versões:** visual estilo Linear/Notion com barras proporcionais em pixels, modo **Ver tudo** sem truncamento, barra unificada (**Equipe | Projeto | Global** + **Cronograma | Histórico**), cards executivos clicáveis no Global, badge de **prioridade histórica da fatia vs. prioridade atual**, comparador visual entre versões (`v1..vN`) e **exportação executiva em PNG e PDF** com legenda de cores.
 - **Execução acompanhada e registro de pausas:** iniciar, pausar (inclusive com `0` ponto entregue e motivo obrigatório), retomar com deslocamento por prioridade, concluir fatias, ajustar teto do período aberto e antecipar fases (*pull*) sob registro auditável.
 - **Multi-idioma 100%, acessibilidade e mobile (`390×844`):** suporte integral a **Português (`pt-BR`)**, **Inglês (`en-US`)** e **Espanhol (`es-ES`)** em páginas públicas, workspace e modais, temas Claro e Escuro em conformidade WCAG AA (regra 60-30-10), Command Palette (`Ctrl+K`) com busca sem acento, drawer mobile com `Escape` e acesso corporativo por convite de uso único.
-- **Plano Free aberto, Workspace Isolado & GitHub OAuth (v3.2):** auto-cadastro em `/cadastro` protegido por **Cloudflare Turnstile** ou login via **GitHub OAuth2**, com workspace isolado (`15` gerações/mês, `30` modificações/mês, até `2` equipes e `15` fases/roadmap) separado das equipes corporativas (`ENTERPRISE`).
-- **API Pública v1 & Borda Cloudflare (v3.2):** endpoint `POST /api/v1/public/roadmaps/plan` via `X-API-Key` ou `Bearer` (chaves `mtf_live_...` em hash SHA-256), cota mensal unificada entre site e API, rate limit distribuído em **Upstash Redis** (`10 req/min`), Worker de borda (**Cloudflare Workers**) e documentação interativa em `/docs`.
+- **Plano Free aberto, Workspace Isolado & GitHub OAuth (v3.2):** auto-cadastro em [`/cadastro`](https://tcc-matrify.vercel.app/cadastro) protegido por **Cloudflare Turnstile** ou login via **GitHub OAuth2**, com workspace isolado (`15` gerações/mês, `30` modificações/mês, até `2` equipes, `15` fases por chamada e até `5` chaves ativas) separado das equipes corporativas (`ENTERPRISE`).
+- **API Pública v1 & Borda Cloudflare (v3.2):** endpoint `POST /api/v1/public/roadmaps/plan` via `X-API-Key` ou `Bearer` (até `5` chaves `mtf_live_...` em hash SHA-256), cota mensal unificada entre site e API, rate limit distribuído em **Upstash Redis** (`10 req/min`), Worker de borda (**Cloudflare Workers**) e documentação interativa em [`/docs`](https://tcc-matrify.vercel.app/docs).
 - **Conformidade LGPD (`/privacidade` e `/termos`):** Política de Privacidade detalhando coleta mínima, base legal, operadores e direitos do titular, além de Termos de Uso e aceite explícito no cadastro.
 
 ---
@@ -160,7 +160,7 @@ Capturas reais da plataforma em operação:
 | :--- | :--- | :--- |
 | **Separação entre projeção pura e operação ao vivo** | O motor em Python é *stateless* e gera apenas a projeção inicial determinística; após aprovação em 4 olhos, todo replanejamento operacional roda no backend dentro de transações ACID. | Elimina condições de corrida distribuídas e garante versões imutáveis a cada mudança. |
 | **Integridade de carga e concorrência no banco** | Bloqueios transacionais (`SELECT ... FOR UPDATE`), `409 Conflict` determinístico para estados obsoletos e gerações simultâneas, `16/16` restrições `CHECK` validadas (`0` `NOT VALID`) e `9` índices parciais no PostgreSQL 17. | Garante conservação de pontos, zero registros inválidos e no máximo uma timeline ativa por equipe no nível do SGBD. |
-| **Segurança de sessão e isolamento multi-equipe** | Autenticação exclusivamente via cookies `httpOnly` (`Path=/api/auth`), `Cache-Control: no-store`, autorização (RBAC) vinculada ao recurso da URL e *Row-Level Security* (RLS) em `21/21` tabelas no PostgreSQL 17. | Zero tokens expostos no navegador e isolamento estrito entre equipes e perfis. |
+| **Segurança de sessão e isolamento multi-equipe** | Autenticação exclusivamente via cookies `httpOnly` (`Path=/api/auth`), `Cache-Control: no-store`, autorização (RBAC) vinculada ao recurso da URL e *Row-Level Security* (RLS) em `24/24` tabelas no PostgreSQL 17. | Zero tokens expostos no navegador e isolamento estrito entre equipes e perfis. |
 
 ---
 
