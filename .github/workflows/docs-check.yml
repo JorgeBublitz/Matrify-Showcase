@@ -1,0 +1,25 @@
+name: Showcase Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  verify-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify showcase structure and referenced assets
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f architecture/ADR-001-allocation-engine.md
+          test -f architecture/ADR-002-devsecops-pipeline.md
+          for img in assets/*.png assets/*.svg assets/*.gif; do
+            test -s "$img"
+          done
