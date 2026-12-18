@@ -43,7 +43,7 @@
 1. **Problema:** Roadmaps de software frequentemente ignoram a capacidade produtiva real das equipes, gerando atrasos crônicos e acúmulo invisível de débito estrutural.
 2. **Solução:** Desenvolvi como TCC uma plataforma full-stack (React 18 + Fastify + FastAPI + Supabase PostgreSQL) que aplica a **Matriz Bublitz de Carga Estrutural** para fatiar entregas de forma determinística respeitando o teto da squad.
 3. **Decisão-chave:** Isolei o motor matemático em Python/FastAPI sem acesso direto ao banco, protegi a persistência com PostgreSQL RLS (`24/24` tabelas) + 11 gates DevSecOps e expus a API Pública v1 com cota unificada, Upstash Redis e borda Cloudflare — detalhados em [ADR-001](./architecture/ADR-001-allocation-engine.md) e [ADR-002](./architecture/ADR-002-devsecops-pipeline.md).
-4. **Prova real de qualidade:** **943 verificações automatizadas** (`935` testes em 4 camadas + `8` jornadas E2E `Playwright`), artigo publicado na *Revista MundoPM nº 120* e aplicação em produção (`v3.2.0`) em [tcc-matrify.vercel.app](https://tcc-matrify.vercel.app).
+4. **Prova real de qualidade:** **943 verificações automatizadas** (`935` testes em 4 camadas + `8` jornadas E2E `Playwright`), metodologia de referência publicada na *Revista MundoPM nº 120* e aplicação em produção (`v3.2.0`) em [tcc-matrify.vercel.app](https://tcc-matrify.vercel.app).
 5. **Próximo passo natural:** Conectar importação bidirecional com Jira/Linear preservando a calibração histórica de capacidade por período.
 
 ---
@@ -52,7 +52,7 @@
 
 O **Matrify** é uma plataforma web desenvolvida como Trabalho de Conclusão de Curso (TCC) em Ciência da Computação para resolver um problema recorrente na Engenharia de Software: **cronogramas e roadmaps desconectados da capacidade produtiva real das equipes**.
 
-Em vez de alocar fases inteiras em datas arbitrárias ou depender apenas de estimativas subjetivas em horas, o Matrify aplica a **Matriz Bublitz de Carga Estrutural** (publicada na *Revista Project Design Management / MundoPM nº 120, p. 20*). Cada fase recebe um peso estrutural na escala de Fibonacci modificada (`2, 3, 5, 8, 13, 21`) a partir do cruzamento entre **Tamanho** e **Complexidade**, sendo fatiada de forma determinística ao longo dos períodos do roadmap sem ultrapassar o teto da equipe.
+Em vez de alocar fases inteiras em datas arbitrárias ou depender apenas de estimativas subjetivas em horas, o Matrify aplica a **Matriz Bublitz de Carga Estrutural** (publicada na *Revista Project Design Management / MundoPM nº 120, p. 20–27*). Cada fase recebe um peso estrutural na escala de Fibonacci modificada (`2, 3, 5, 8, 13, 21`) a partir do cruzamento entre **Tamanho** e **Complexidade**, sendo fatiada de forma determinística ao longo dos períodos do roadmap sem ultrapassar o teto da equipe.
 
 ### Principais Recursos
 
@@ -241,7 +241,7 @@ Software desenvolvido como Trabalho de Conclusão de Curso (TCC) em **Ciência d
 - **Título do TCC:** *Sistema de apoio ao planejamento de roadmaps de software baseado na Matriz Bublitz de Carga Estrutural*
 - **Autores do TCC:** Jorge Luis Heringer Bublitz, Nicolas Brito Fernandes da Costa e Erick de Lucena Chianca
 - **Orientador:** Prof. Israel da Costa Cunha
-- **Metodologia de Referência:** BUBLITZ, Jorge Luis. *Do “eu acho” ao dado: quantificando portfólios com a Matriz Bublitz de Carga Estrutural*. **Revista MundoPM – Project Design Management**, Curitiba, n. 120, p. 20–27, jun./jul. 2026.
+- **Metodologia de Referência:** *Matriz Bublitz de Carga Estrutural* — *Do “eu acho” ao dado: quantificando portfólios com a Matriz Bublitz de Carga Estrutural*. **Revista MundoPM – Project Design Management**, Curitiba, n. 120, p. 20–27, jun./jul. 2026. O Matrify utiliza essa metodologia como fonte; Jorge Luis Heringer Bublitz é coautor do TCC e autor do Matrify, não autor da Matriz.
 
 ---
 
