@@ -43,14 +43,14 @@
 1. **Problema:** Roadmaps de software frequentemente ignoram a capacidade produtiva real das equipes, gerando atrasos crônicos e acúmulo invisível de débito estrutural.
 2. **Solução:** Desenvolvi como TCC uma plataforma full-stack (React 18 + Fastify + FastAPI + Supabase PostgreSQL) que aplica a **Matriz Bublitz de Carga Estrutural** para fatiar entregas de forma determinística respeitando o teto da squad.
 3. **Decisão-chave:** Isolei o motor matemático em Python/FastAPI sem acesso direto ao banco, protegi a persistência com PostgreSQL RLS (`25/25` tabelas) + 11 gates DevSecOps + auto-ban de IP e circuit breaker anti-flood, e expus a API Pública v1 com cota unificada, Upstash Redis e borda Cloudflare — detalhados em [ADR-001](./architecture/ADR-001-allocation-engine.md) e [ADR-002](./architecture/ADR-002-devsecops-pipeline.md).
-4. **Prova real de qualidade:** **1.050+ verificações automatizadas** (`857` backend + `99` Python + `92+` frontend + `8` jornadas E2E `Playwright`), metodologia de referência publicada na *Revista MundoPM nº 120* (utilizada como fonte) e aplicação em produção (**`v4.0.5`**) em [tcc-matrify.vercel.app](https://tcc-matrify.vercel.app).
+4. **Prova real de qualidade:** **1.050+ verificações automatizadas** (`857` backend + `99` Python + `92+` frontend + `8` jornadas E2E `Playwright`), metodologia de referência publicada na *Revista MundoPM nº 120* (utilizada como fonte externa) e aplicação em produção (**`v4.0.5`**) em [tcc-matrify.vercel.app](https://tcc-matrify.vercel.app).
 5. **Próximo passo natural:** Conectar importação bidirecional com Jira/Linear preservando a calibração histórica de capacidade por período.
 
 ---
 
 ## Visão Geral
 
-O **Matrify** é uma plataforma web desenvolvida como Trabalho de Conclusão de Curso (TCC) em Ciência da Computação para resolver um problema recorrente na Engenharia de Software: **cronogramas e roadmaps desconectados da capacidade produtiva real das equipes**.
+O **Matrify** é uma plataforma web desenvolvida a partir de 15 de abril de 2026 como Trabalho de Conclusão de Curso (TCC) em Ciência da Computação — aprovado com nota máxima — para resolver um problema recorrente na Engenharia de Software: **cronogramas e roadmaps desconectados da capacidade produtiva real das equipes**.
 
 Em vez de alocar fases inteiras em datas arbitrárias ou depender apenas de estimativas subjetivas em horas, o Matrify aplica a **Matriz Bublitz de Carga Estrutural** (publicada na *Revista Project Design Management / MundoPM nº 120, p. 20–27*). Cada fase recebe um peso estrutural na escala de Fibonacci modificada (`2, 3, 5, 8, 13, 21`) a partir do cruzamento entre **Tamanho** e **Complexidade**, sendo fatiada de forma determinística ao longo dos períodos do roadmap sem ultrapassar o teto da equipe.
 
@@ -160,7 +160,7 @@ Capturas reais da plataforma em operação:
 | :--- | :--- | :--- |
 | **Separação entre projeção pura e operação ao vivo** | O motor em Python é *stateless* e gera apenas a projeção inicial determinística; após aprovação em 4 olhos, todo replanejamento operacional roda no backend dentro de transações ACID. | Elimina condições de corrida distribuídas e garante versões imutáveis a cada mudança. |
 | **Integridade de carga e concorrência no banco** | Bloqueios transacionais (`SELECT ... FOR UPDATE`), `409 Conflict` determinístico para estados obsoletos e gerações simultâneas, `16/16` restrições `CHECK` validadas (`0` `NOT VALID`) e `9` índices parciais no PostgreSQL 17. | Garante conservação de pontos, zero registros inválidos e no máximo uma timeline ativa por equipe no nível do SGBD. |
-| **Segurança de sessão e isolamento multi-equipe** | Autenticação exclusivamente via cookies `httpOnly` (`Path=/api/auth`), `Cache-Control: no-store`, autorização (RBAC) vinculada ao recurso da URL e *Row-Level Security* (RLS) em `24/24` tabelas no PostgreSQL 17. | Zero tokens expostos no navegador e isolamento estrito entre equipes e perfis. |
+| **Segurança de sessão e isolamento multi-equipe** | Autenticação exclusivamente via cookies `httpOnly` (`Path=/api/auth`), `Cache-Control: no-store`, autorização (RBAC) vinculada ao recurso da URL e *Row-Level Security* (RLS) em `25/25` tabelas no PostgreSQL 17. | Zero tokens expostos no navegador e isolamento estrito entre equipes e perfis. |
 
 ---
 
