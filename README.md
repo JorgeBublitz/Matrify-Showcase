@@ -241,7 +241,7 @@ Software desenvolvido como Trabalho de Conclusão de Curso (TCC) em **Ciência d
 - **Título do TCC:** *Sistema de apoio ao planejamento de roadmaps de software baseado na Matriz Bublitz de Carga Estrutural*
 - **Autores do TCC:** Jorge Luis Heringer Bublitz, Nicolas Brito Fernandes da Costa e Erick de Lucena Chianca
 - **Orientador:** Prof. Israel da Costa Cunha
-- **Metodologia de Referência:** *Matriz Bublitz de Carga Estrutural* — *Do “eu acho” ao dado: quantificando portfólios com a Matriz Bublitz de Carga Estrutural*. **Revista MundoPM – Project Design Management**, Curitiba, n. 120, p. 20–27, jun./jul. 2026. O Matrify utiliza essa metodologia como fonte; Jorge Luis Heringer Bublitz é coautor do TCC e autor do Matrify, não autor da Matriz.
+- **Metodologia de Referência:** *Matriz Bublitz de Carga Estrutural* — *Do “eu acho” ao dado: quantificando portfólios com a Matriz Bublitz de Carga Estrutural*. **Revista MundoPM – Project Design Management**, Curitiba, n. 120, p. 20–27, jun./jul. 2026. O Matrify utiliza essa metodologia como fonte externa; Jorge Luis Heringer Bublitz é coautor do TCC e autor do Matrify, não autor da Matriz.
 
 ---
 
